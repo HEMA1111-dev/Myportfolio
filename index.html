@@ -1,0 +1,1566 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="HEMA S S - Electronics and Communication Engineering Student | Embedded Systems | Core Electronics">
+
+<title>HEMA S S | Professional Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* =========================
+   THEME VARIABLES
+========================= */
+
+:root {
+    --bg: #f5f7fc;
+    --surface: #ffffff;
+    --surface-alt: #edf1fb;
+    --text: #19243d;
+    --muted: #68748d;
+    --primary: #6256ce;
+    --secondary: #328fc7;
+    --border: #e0e5f0;
+    --shadow: 0 12px 35px rgba(30, 45, 90, 0.07);
+    --nav-bg: rgba(255,255,255,0.92);
+}
+
+[data-theme="dark"] {
+    --bg: #101626;
+    --surface: #1a243a;
+    --surface-alt: #232f49;
+    --text: #f2f4ff;
+    --muted: #b1bdd3;
+    --primary: #a99aff;
+    --secondary: #6dc5f4;
+    --border: #33415d;
+    --shadow: 0 12px 35px rgba(0,0,0,0.22);
+    --nav-bg: rgba(16,22,38,0.94);
+}
+
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 17px;
+    line-height: 1.75;
+    transition: background 0.3s, color 0.3s;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    line-height: 1.3;
+}
+
+p {
+    line-height: 1.8;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font: inherit;
+}
+
+.container {
+    width: min(1150px, 90%);
+    margin-inline: auto;
+}
+
+section {
+    padding: 90px 0;
+    scroll-margin-top: 75px;
+}
+
+.gradient-text {
+    background: linear-gradient(110deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 48px;
+}
+
+.section-heading .eyebrow {
+    color: var(--primary);
+    text-transform: uppercase;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: clamp(32px, 4vw, 43px);
+    margin: 10px 0 14px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 17px;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 14px 24px;
+    gap: 8px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 16px;
+    border: 1px solid var(--primary);
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-outline {
+    color: var(--primary);
+    background: transparent;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: var(--nav-bg);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--text);
+    white-space: nowrap;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.theme-toggle,
+.menu-toggle {
+    height: 42px;
+    width: 42px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 19px;
+}
+
+.menu-toggle {
+    display: none;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-top: 125px;
+    padding-bottom: 75px;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: var(--primary);
+    opacity: 0.09;
+    filter: blur(90px);
+    right: -100px;
+    top: 12%;
+}
+
+.hero-content {
+    max-width: 900px;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--primary);
+    border-radius: 30px;
+    padding: 9px 17px;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.hero-label span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #28b77d;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 7vw, 78px);
+    letter-spacing: -3px;
+    margin-bottom: 18px;
+    overflow-wrap: anywhere;
+}
+
+.hero h2 {
+    font-size: clamp(23px, 3vw, 34px);
+    color: var(--muted);
+    margin-bottom: 23px;
+    font-weight: 600;
+}
+
+.hero-description {
+    color: var(--muted);
+    font-size: 19px;
+    max-width: 760px;
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+    margin-top: 40px;
+}
+
+.hero-tags span {
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+/* =========================
+   ABOUT
+========================= */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 25px;
+    align-items: stretch;
+}
+
+.about-card,
+.info-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: var(--shadow);
+}
+
+.about-card h3 {
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+.about-card p {
+    color: var(--muted);
+    margin-bottom: 14px;
+    text-align: left;
+}
+
+.info-list {
+    display: grid;
+    gap: 19px;
+}
+
+.info-item small {
+    display: block;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.info-item strong {
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+/* =========================
+   EDUCATION
+========================= */
+
+.timeline {
+    max-width: 820px;
+    margin: auto;
+    border-left: 2px solid var(--primary);
+    padding-left: 30px;
+}
+
+.timeline-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 25px;
+    position: relative;
+    box-shadow: var(--shadow);
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -39px;
+    top: 28px;
+    width: 14px;
+    height: 14px;
+    background: var(--primary);
+    border: 4px solid var(--bg);
+    border-radius: 50%;
+}
+
+.timeline-date {
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.timeline-item h3 {
+    font-size: 21px;
+    margin: 8px 0;
+}
+
+.timeline-item p {
+    color: var(--muted);
+    font-size: 16px;
+    text-align: left;
+}
+
+/* =========================
+   SKILLS
+========================= */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.skill-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 26px;
+    transition: 0.3s;
+}
+
+.skill-card:hover,
+.project-card:hover,
+.cert-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+    box-shadow: var(--shadow);
+}
+
+.skill-icon {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.skill-card h3 {
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.skill-tags span,
+.project-tech span {
+    background: var(--surface-alt);
+    color: var(--primary);
+    border-radius: 7px;
+    padding: 7px 11px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* =========================
+   INTERNSHIP
+========================= */
+
+.internship-card {
+    max-width: 850px;
+    margin: auto;
+    padding: 34px;
+    border-radius: 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+.internship-card h3 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.internship-card .company {
+    color: var(--primary);
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.internship-card p,
+.internship-card li {
+    color: var(--muted);
+    text-align: left;
+}
+
+.internship-card ul {
+    padding-left: 22px;
+    margin-top: 15px;
+}
+
+/* =========================
+   PROJECTS
+========================= */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 23px;
+}
+
+.project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    transition: 0.3s;
+    min-width: 0;
+}
+
+.project-number {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 37px;
+    font-weight: 800;
+    color: var(--primary);
+    opacity: 0.7;
+}
+
+.project-card h3 {
+    font-size: 22px;
+    margin: 10px 0 13px;
+}
+
+.project-card p {
+    color: var(--muted);
+    font-size: 16px;
+    margin-bottom: 17px;
+    text-align: left;
+}
+
+.project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.project-status {
+    color: var(--secondary);
+    font-size: 14px;
+    font-weight: 800;
+    margin-top: 17px;
+}
+
+/* =========================
+   ACHIEVEMENTS
+========================= */
+
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.achievement-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 28px;
+}
+
+.award-icon {
+    font-size: 33px;
+    margin-bottom: 10px;
+}
+
+.achievement-card h3 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.achievement-card p {
+    color: var(--muted);
+    text-align: left;
+}
+
+/* =========================
+   CERTIFICATIONS
+========================= */
+
+.cert-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.cert-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 23px;
+    transition: 0.3s;
+    min-width: 0;
+}
+
+.cert-icon {
+    font-size: 27px;
+    flex-shrink: 0;
+}
+
+.cert-card h3 {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.cert-card p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact-box {
+    max-width: 820px;
+    margin: auto;
+    padding: 50px 30px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+}
+
+.contact-box h2 {
+    font-size: clamp(30px, 4vw, 42px);
+    margin: 12px 0;
+}
+
+.contact-box p {
+    color: var(--muted);
+    max-width: 620px;
+    margin: 0 auto 25px;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.contact-links a {
+    display: inline-block;
+    background: var(--surface-alt);
+    color: var(--primary);
+    padding: 10px 15px;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    padding: 25px 0;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* =========================
+   REVEAL ANIMATION
+========================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================
+   TABLET RESPONSIVE
+========================= */
+
+@media (max-width: 950px) {
+
+    .nav-links {
+        gap: 13px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 700px) {
+
+    body {
+        font-size: 16px;
+    }
+
+    .container {
+        width: 90%;
+    }
+
+    section {
+        padding: 72px 0;
+    }
+
+    .navbar {
+        min-height: 68px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .nav-right {
+        gap: 9px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        padding: 12px 5% 20px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links li {
+        width: 100%;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 11px 5px;
+        font-size: 16px;
+    }
+
+    .hero {
+        min-height: auto;
+        padding-top: 135px;
+        padding-bottom: 75px;
+    }
+
+    .hero h1 {
+        font-size: clamp(40px, 11vw, 57px);
+        letter-spacing: -2px;
+        overflow-wrap: normal;
+    }
+
+    .hero h2 {
+        font-size: 23px;
+    }
+
+    .hero-description {
+        font-size: 17px;
+        line-height: 1.8;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .hero-tags {
+        margin-top: 28px;
+    }
+
+    .section-heading {
+        margin-bottom: 35px;
+    }
+
+    .section-heading h2 {
+        font-size: 32px;
+    }
+
+    .section-heading p {
+        font-size: 16px;
+    }
+
+    .skills-grid,
+    .projects-grid,
+    .achievements-grid,
+    .cert-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .about-card,
+    .info-card,
+    .internship-card {
+        padding: 23px;
+    }
+
+    .project-card {
+        padding: 23px;
+    }
+
+    .timeline {
+        padding-left: 23px;
+    }
+
+    .timeline-item {
+        padding: 21px;
+    }
+
+    .timeline-item::before {
+        left: -32px;
+    }
+
+    .contact-box {
+        padding: 35px 20px;
+    }
+
+    .contact-links {
+        flex-direction: column;
+    }
+
+    .contact-links a {
+        width: 100%;
+    }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 380px) {
+
+    .container {
+        width: 92%;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .theme-toggle,
+    .menu-toggle {
+        width: 38px;
+        height: 38px;
+    }
+
+    .hero h1 {
+        font-size: 39px;
+    }
+
+    .hero h2 {
+        font-size: 21px;
+    }
+
+    .section-heading h2 {
+        font-size: 29px;
+    }
+
+    .skill-card,
+    .achievement-card {
+        padding: 21px;
+    }
+}
+
+/* Accessibility: reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+    <div class="container navbar">
+
+        <a href="#home" class="logo">HEMA S S<span>.</span></a>
+
+        <div class="nav-right">
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#internship">Internship</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">☰</button>
+
+        </div>
+    </div>
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+    <div class="container">
+
+        <div class="hero-content reveal">
+
+            <div class="hero-label">
+                <span></span>
+                Electronics & Communication Engineering Student
+            </div>
+
+            <h1>Hi, I'm <span class="gradient-text">HEMA S S</span></h1>
+
+            <h2>Exploring Electronics, Embedded Systems & Technology.</h2>
+
+            <p class="hero-description">
+                I am a third-year Electronics and Communication Engineering
+                student passionate about core electronics, embedded systems,
+                microcontrollers and innovative hardware-based solutions.
+                I enjoy learning new technologies and transforming ideas
+                into practical engineering projects.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">Explore My Projects ↗</a>
+                <a href="#contact" class="btn btn-outline">Get In Touch</a>
+            </div>
+
+            <div class="hero-tags">
+                <span>Embedded Systems</span>
+                <span>Digital Electronics</span>
+                <span>Microcontrollers</span>
+                <span>Core Electronics</span>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT SECTION -->
+
+<section id="about">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <div class="eyebrow">Discover My Journey</div>
+            <h2>About <span class="gradient-text">Me</span></h2>
+            <p>A curious learner with an interest in electronics and practical innovation.</p>
+        </div>
+
+        <div class="about-grid reveal">
+
+            <div class="about-card">
+                <h3>Engineering with Curiosity.</h3>
+
+                <p>
+                    I am HEMA S S, currently pursuing my third year
+                    B.E. in Electronics and Communication Engineering
+                    at Kongu Engineering College.
+                </p>
+
+                <p>
+                    My interests include Digital Electronics,
+                    Microprocessors, Microcontrollers and Embedded Systems.
+                    I enjoy working on hardware-oriented projects,
+                    exploring new technologies and strengthening my
+                    technical knowledge through hands-on learning.
+                </p>
+
+                <p>
+                    My goal is to build a career in the core electronics
+                    and embedded systems domain while continuously
+                    developing my engineering skills.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <div class="info-list">
+
+                    <div class="info-item">
+                        <small>Name</small>
+                        <strong>HEMA S S</strong>
+                    </div>
+
+                    <div class="info-item">
+                        <small>Degree</small>
+                        <strong>B.E. Electronics & Communication</strong>
+                    </div>
+
+                    <div class="info-item">
+                        <small>Institution</small>
+                        <strong>Kongu Engineering College</strong>
+                    </div>
+
+                    <div class="info-item">
+                        <small>CGPA</small>
+                        <strong>8.08</strong>
+                    </div>
+
+                    <div class="info-item">
+                        <small>Location</small>
+                        <strong>Erode, Tamil Nadu, India</strong>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <div class="eyebrow">Academic Background</div>
+            <h2>My <span class="gradient-text">Education</span></h2>
+            <p>The academic journey that builds my engineering foundation.</p>
+        </div>
+
+        <div class="timeline reveal">
+
+            <div class="timeline-item">
+                <span class="timeline-date">2023 – Present</span>
+                <h3>B.E. Electronics and Communication Engineering</h3>
+                <p>Kongu Engineering College, Perundurai</p>
+                <p><strong>CGPA: 8.08</strong></p>
+            </div>
+
+            <div class="timeline-item">
+                <span class="timeline-date">Higher Secondary Education</span>
+                <h3>HSC – State Board</h3>
+                <p>Kongu Kalvi Nilayam Matric Hr. Sec. School</p>
+                <p><strong>Percentage: 91.8%</strong></p>
+            </div>
+
+            <div class="timeline-item">
+                <span class="timeline-date">Secondary Education</span>
+                <h3>SSLC</h3>
+                <p>URC Palaniammal Matric Hr. Sec. School</p>
+                <p><strong>Percentage: 93.2%</strong></p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <div class="eyebrow">Technical Expertise</div>
+            <h2>My <span class="gradient-text">Skills</span></h2>
+            <p>Technologies and concepts I have learned and explored.</p>
+        </div>
+
+        <div class="skills-grid">
+
+            <div class="skill-card reveal">
+                <div class="skill-icon">⚡</div>
+                <h3>Core Electronics</h3>
+                <div class="skill-tags">
+                    <span>Digital Electronics</span>
+                    <span>Analog Electronics</span>
+                    <span>Electronic Circuits</span>
+                    <span>Communication Systems</span>
+                </div>
+            </div>
+
+            <div class="skill-card reveal">
+                <div class="skill-icon">🔌</div>
+                <h3>Embedded Systems</h3>
+                <div class="skill-tags">
+                    <span>ESP32</span>
+                    <span>8051</span>
+                    <span>8086</span>
+                    <span>Arduino IDE</span>
+                    <span>UART</span>
+                </div>
+            </div>
+
+            <div class="skill-card reveal">
+                <div class="skill-icon">💻</div>
+                <h3>Programming</h3>
+                <div class="skill-tags">
+                    <span>C</span>
+                    <span>MATLAB</span>
+                    <span>Python Basics</span>
+                </div>
+            </div>
+
+            <div class="skill-card reveal">
+                <div class="skill-icon">🛠️</div>
+                <h3>Tools & Platforms</h3>
+                <div class="skill-tags">
+                    <span>MATLAB</span>
+                    <span>Arduino IDE</span>
+                    <span>LabVIEW</span>
+                    <span>RTL-SDR</span>
+                </div>
+            </div>
+
+            <div class="skill-card reveal">
+                <div class="skill-icon">📡</div>
+                <h3>Areas of Interest</h3>
+                <div class="skill-tags">
+                    <span>VLSI</span>
+                    <span>Embedded Systems</span>
+                    <span>Microcontrollers</span>
+                    <span>Hardware Design</span>
+                </div>
+            </div>
+
+            <div class="skill-card reveal">
+                <div class="skill-icon">🌐</div>
+                <h3>Currently Exploring</h3>
+                <div class="skill-tags">
+                    <span>Azure Cloud</span>
+                    <span>Linux</span>
+                    <span>IoT</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- INTERNSHIP -->
+
+<section id="internship">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <div class="eyebrow">Industry Exposure</div>
+            <h2>Internship <span class="gradient-text">Experience</span></h2>
+            <p>Learning through practical exposure and technical training.</p>
+        </div>
+
+        <div class="internship-card reveal">
+
+            <h3>Embedded Systems Trainee</h3>
+            <div class="company">CodeBind Technologies · Coimbatore</div>
+
+            <p>
+                Gained practical exposure to embedded systems development
+                and ESP32-based firmware programming.
+            </p>
+
+            <ul>
+                <li>Worked with ESP32 development boards.</li>
+                <li>Explored firmware development using Arduino IDE.</li>
+                <li>Learned fundamentals of embedded programming and IoT systems.</li>
+            </ul>
+
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <div class="eyebrow">What I Have Built</div>
+            <h2>Featured <span class="gradient-text">Projects</span></h2>
+            <p>Engineering concepts explored through practical project development.</p>
+        </div>
+
+        <div class="projects-grid">
+
+            <div class="project-card reveal">
+                <div class="project-number">01</div>
+                <h3>MEDIBOT – Autonomous Medicine Delivery Robot</h3>
+
+                <p>
+                    A healthcare-oriented medicine delivery robot concept
+                    designed to support secure medicine delivery in
+                    hospital environments through patient verification
+                    and autonomous navigation.
+                </p>
+
+                <div class="project-tech">
+                    <span>ESP32</span>
+                    <span>RFID</span>
+                    <span>IoT</span>
+                    <span>Robotics</span>
+                    <span>Embedded Systems</span>
+                </div>
+
+                <div class="project-status">● Project in development</div>
+            </div>
+
+            <div class="project-card reveal">
+                <div class="project-number">02</div>
+                <h3>Three-Node CAN Bus Analyzer with AEB Controller Simulation</h3>
+
+                <p>
+                    An automotive communication project focused on
+                    monitoring CAN bus messages across multiple nodes
+                    and exploring Automatic Emergency Braking controller
+                    simulation.
+                </p>
+
+                <div class="project-tech">
+                    <span>CAN Protocol</span>
+                    <span>MCP2515</span>
+                    <span>Embedded Systems</span>
+                    <span>AEB</span>
+                </div>
+
+                <div class="project-status">● Project in development</div>
+            </div>
+
+            <div class="project-card reveal">
+                <div class="project-number">03</div>
+                <h3>Speech Enhancement Using Digital Signal Processing</h3>
+
+                <p>
+                    A MATLAB-based project that explores speech noise
+                    reduction using digital filtering techniques and
+                    spectral Wiener filtering to improve speech quality.
+                </p>
+
+                <div class="project-tech">
+                    <span>MATLAB</span>
+                    <span>FIR Filter</span>
+                    <span>IIR Filter</span>
+                    <span>Wiener Filter</span>
+                    <span>DSP</span>
+                </div>
+
+                <div class="project-status">● Academic project</div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+
+<section id="achievements">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <div class="eyebrow">Milestones</div>
+            <h2>Achievements & <span class="gradient-text">Recognition</span></h2>
+            <p>Recognitions earned through technical presentations.</p>
+        </div>
+
+        <div class="achievements-grid">
+
+            <div class="achievement-card reveal">
+                <div class="award-icon">🏆</div>
+                <h3>First Prize – TechThirst 1</h3>
+                <p>
+                    Department-level paper presentation on
+                    <strong>“AI-Driven Bandwidth Management”</strong>.
+                </p>
+            </div>
+
+            <div class="achievement-card reveal">
+                <div class="award-icon">🥈</div>
+                <h3>Second Place – Vivere</h3>
+                <p>
+                    College-level paper presentation on
+                    <strong>“Smart Vehicle Black Box”</strong>.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+
+<section id="certifications">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <div class="eyebrow">Continuous Learning</div>
+            <h2>Certifications & <span class="gradient-text">Training</span></h2>
+            <p>Learning new tools and strengthening my technical foundation.</p>
+        </div>
+
+        <div class="cert-grid">
+
+            <div class="cert-card reveal">
+                <div class="cert-icon">📘</div>
+                <div>
+                    <h3>LabVIEW Programming</h3>
+                    <p>Technical Certification</p>
+                </div>
+            </div>
+
+            <div class="cert-card reveal">
+                <div class="cert-icon">🔧</div>
+                <div>
+                    <h3>ESP32-Based Embedded & IoT Systems</h3>
+                    <p>Technical Certification</p>
+                </div>
+            </div>
+
+            <div class="cert-card reveal">
+                <div class="cert-icon">📊</div>
+                <div>
+                    <h3>MATLAB Onramp</h3>
+                    <p>MathWorks</p>
+                </div>
+            </div>
+
+            <div class="cert-card reveal">
+                <div class="cert-icon">🎓</div>
+                <div>
+                    <h3>Innovation and Design</h3>
+                    <p>NPTEL</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+    <div class="container">
+
+        <div class="contact-box reveal">
+
+            <div class="eyebrow">Let's Connect</div>
+
+            <h2>Have an Opportunity or <span class="gradient-text">an Idea?</span></h2>
+
+            <p>
+                I am interested in connecting with professionals,
+                exploring opportunities and learning from the
+                engineering community.
+            </p>
+
+            <a href="mailto:hemasenthil0511@gmail.com" class="btn btn-primary">
+                Send Me an Email ↗
+            </a>
+
+            <div class="contact-links">
+
+                <a href="mailto:hemasenthil0511@gmail.com">
+                    ✉ Email
+                </a>
+
+                <a href="https://www.linkedin.com/in/hema-senthilkumar/"
+                   target="_blank" rel="noopener noreferrer">
+                    LinkedIn ↗
+                </a>
+
+                <a href="https://github.com/HEMA1111-dev"
+                   target="_blank" rel="noopener noreferrer">
+                    GitHub ↗
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="container">
+        <p>Designed & Developed by <strong>HEMA S S</strong></p>
+        <p>© <span id="year"></span> All Rights Reserved.</p>
+    </div>
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* LIGHT AND DARK THEME */
+
+const themeToggle = document.getElementById("themeToggle");
+
+const savedTheme = localStorage.getItem("hema-theme");
+
+if (savedTheme) {
+    document.documentElement.setAttribute("data-theme", savedTheme);
+} else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+    document.documentElement.setAttribute("data-theme", "dark");
+}
+
+function updateThemeIcon() {
+
+    const currentTheme =
+        document.documentElement.getAttribute("data-theme");
+
+    themeToggle.textContent =
+        currentTheme === "dark" ? "☀️" : "🌙";
+}
+
+updateThemeIcon();
+
+themeToggle.addEventListener("click", () => {
+
+    const currentTheme =
+        document.documentElement.getAttribute("data-theme");
+
+    const newTheme =
+        currentTheme === "dark" ? "light" : "dark";
+
+    document.documentElement.setAttribute("data-theme", newTheme);
+
+    localStorage.setItem("hema-theme", newTheme);
+
+    updateThemeIcon();
+});
+
+
+/* MOBILE NAVIGATION */
+
+const menuToggle = document.getElementById("menuToggle");
+
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+
+    navLinks.classList.toggle("active");
+
+    menuToggle.textContent =
+        navLinks.classList.contains("active") ? "✕" : "☰";
+
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        navLinks.classList.remove("active");
+
+        menuToggle.textContent = "☰";
+
+    });
+
+});
+
+
+/* SCROLL REVEAL */
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("visible");
+
+            observer.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+
+    observer.observe(element);
+
+});
+
+
+/* AUTOMATIC COPYRIGHT YEAR */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
